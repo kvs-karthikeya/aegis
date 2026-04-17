@@ -64,6 +64,7 @@ To get AegisIRT up and running, follow these steps:
 git clone <your-repository-url>
 cd AegisIRT
 
+
 ### Deployment & Production Notes
 
 The live demo hosted on Vercel is optimized for serverless execution. While the core engine is designed for stateful snapshot.json comparison, the production demo
