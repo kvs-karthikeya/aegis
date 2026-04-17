@@ -37,14 +37,16 @@ AegisIRT's neural network is trained to generate compatible healing strategies f
 
 ## Architecture
 
-AegisIRT consists of two main components:
+Core Architecture: The Agentic Loop
+AegisIRT moves beyond static prediction models. It utilizes an Agentic Orchestration layer designed for the high-stakes environment of IRT/IVRS testing:
 
-1.  **Frontend (Next.js)**: A React-based web interface that allows users to input broken element details and HTML content. It communicates with the AI backend via Next.js API routes. It also hosts the "About Me" section and the application footer.
-2.  **AI Backend (Python Flask with TensorFlow)**: A Python Flask server that hosts the core TensorFlow neural network. This server handles:
-    *   **Feature Extraction**: Converts raw element and HTML data into numerical features.
-    *   **Prediction**: Uses the trained neural network to predict healing probabilities and suggest new locators.
-    *   **Training & Retraining**: Trains the initial model with comprehensive clinical trial data and continuously retrains it based on user feedback.
-    *   **Model Persistence**: (Future enhancement) Saves and loads the trained model.
+Context Extraction: Identifies specific Clinical Trial workflows (Patient Enrollment, Randomization, RTSM) from broken locators.
+
+Multi-Modal Reasoning: Leveraging Gemini 2.5 Flash, the system generates repair hypotheses based on raw DOM data and Snapshot Diffs.
+
+Autonomous Verification: A headless Puppeteer instance executes the suggested fix in a live browser environment.
+
+Self-Correction: If verification fails, the agent observes the failure and initiates a "Self-Healing" retry loop until a stable locator is found.
 
 ## Setup and Installation
 
@@ -61,3 +63,8 @@ To get AegisIRT up and running, follow these steps:
 ```bash
 git clone <your-repository-url>
 cd AegisIRT
+
+### Deployment & Production Notes
+
+The live demo hosted on Vercel is optimized for serverless execution. While the core engine is designed for stateful snapshot.json comparison, the production demo
+defaults to "Zero-Knowledge" healing. This showcases the AI's ability to reason through DOM changes in real-time even when a persistent filesystem is unavailable.
